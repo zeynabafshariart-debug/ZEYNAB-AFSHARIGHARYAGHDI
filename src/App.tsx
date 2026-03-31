@@ -7,6 +7,7 @@ import {
   Snowflake, 
   ArrowRight, 
   X, 
+  Menu,
   ChevronRight, 
   Package, 
   Download, 
@@ -26,6 +27,7 @@ function ScrollToTop() {
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState('Genel Tedarik');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -75,18 +77,55 @@ export default function App() {
               <Factory className="w-6 h-6 text-zinc-900" />
               <span className="text-xl font-bold tracking-tight text-zinc-900">ÇAYIROVA GURME</span>
             </Link>
+            
+            {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
               <Link to="/" className="hover:text-zinc-900 transition-colors">Ana Sayfa</Link>
               <Link to="/urunler" className="hover:text-zinc-900 transition-colors">Ürün Grupları</Link>
               <a href="#footer" className="hover:text-zinc-900 transition-colors">İletişim</a>
             </div>
+            
+            <div className="hidden md:block">
+              <button 
+                onClick={() => openModal('Genel Tedarik')}
+                className="bg-zinc-900 text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-zinc-800 transition-colors"
+              >
+                Kurumsal Teklif Al
+              </button>
+            </div>
+
+            {/* Mobile Menu Toggle */}
             <button 
-              onClick={() => openModal('Genel Tedarik')}
-              className="bg-zinc-900 text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-zinc-800 transition-colors"
+              className="md:hidden p-2 text-zinc-900"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              Kurumsal Teklif Al
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
+
+          {/* Mobile Menu Dropdown */}
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="md:hidden bg-white border-b border-zinc-200 overflow-hidden"
+              >
+                <div className="px-6 py-4 flex flex-col gap-4 text-sm font-medium text-zinc-600">
+                  <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-zinc-900 transition-colors py-2">Ana Sayfa</Link>
+                  <Link to="/urunler" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-zinc-900 transition-colors py-2">Ürün Grupları</Link>
+                  <a href="#footer" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-zinc-900 transition-colors py-2">İletişim</a>
+                  <button 
+                    onClick={() => { setIsMobileMenuOpen(false); openModal('Genel Tedarik'); }}
+                    className="bg-zinc-900 text-white px-5 py-3.5 rounded-md text-sm font-medium hover:bg-zinc-800 transition-colors w-full text-center mt-2"
+                  >
+                    Kurumsal Teklif Al
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </nav>
 
         {/* Main Content */}
@@ -227,22 +266,22 @@ function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
               Endüstriyel Ölçekte,<br/>Gurme Standartlar.
             </h1>
-            <p className="text-lg text-zinc-600 mb-10 max-w-lg leading-relaxed">
+            <p className="text-base md:text-lg text-zinc-600 mb-10 max-w-lg leading-relaxed">
               HORECA ve zincir marketler için tasarlanmış, yüksek tonajlı ve kesintisiz soğuk zincir garantili profesyonel şarküteri ve gurme gıda tedarik altyapısı.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <a 
                 href="tel:+908501234567" 
-                className="bg-zinc-900 text-white px-8 py-4 rounded-md font-medium hover:bg-zinc-800 transition-colors flex items-center gap-2"
+                className="w-full sm:w-auto justify-center bg-zinc-900 text-white px-8 py-4 rounded-md font-medium hover:bg-zinc-800 transition-colors flex items-center gap-2"
               >
                 <Phone className="w-4 h-4" /> Bizi Arayın
               </a>
               <Link 
                 to="/urunler" 
-                className="bg-white text-zinc-900 border border-zinc-200 px-8 py-4 rounded-md font-medium hover:bg-zinc-50 transition-colors flex items-center gap-2"
+                className="w-full sm:w-auto justify-center bg-white text-zinc-900 border border-zinc-200 px-8 py-4 rounded-md font-medium hover:bg-zinc-50 transition-colors flex items-center gap-2"
               >
                 Ürünleri İncele <ArrowRight className="w-4 h-4" />
               </Link>
